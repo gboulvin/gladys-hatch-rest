@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2a4e"/>
+      <stop offset="1" stop-color="#3d3a7a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd9a0" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <g fill="#ffffff" opacity="0.75">
+    <circle cx="90" cy="70" r="3"/><circle cx="210" cy="140" r="2"/><circle cx="700" cy="80" r="3"/>
+    <circle cx="610" cy="170" r="2"/><circle cx="120" cy="260" r="2"/><circle cx="740" cy="250" r="2"/>
+    <circle cx="450" cy="60" r="2"/>
+  </g>
+  <!-- night light: glowing dome on a round base -->
+  <circle cx="400" cy="205" r="150" fill="url(#glow)"/>
+  <path d="M310 250 A90 90 0 0 1 490 250 Z" fill="#ffe3b8"/>
+  <path d="M345 215 A60 60 0 0 1 400 168" fill="none" stroke="#fff6e6" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
+  <rect x="290" y="250" width="220" height="34" rx="17" fill="#f3efe9"/>
+  <!-- sound waves -->
+  <g fill="none" stroke="#9fb4ff" stroke-width="7" stroke-linecap="round">
+    <path d="M540 215 q22 35 0 70"/><path d="M570 190 q38 60 0 120"/>
+    <path d="M260 215 q-22 35 0 70"/><path d="M230 190 q-38 60 0 120"/>
+  </g>
+  <text x="400" y="396" font-family="DejaVu Sans, Arial, sans-serif" font-size="82" font-weight="bold" text-anchor="middle" fill="#ffffff">Hatch Rest</text>
+  <text x="400" y="450" font-family="DejaVu Sans, Arial, sans-serif" font-size="28" text-anchor="middle" fill="#cdd6ff">Light · Sounds · Volume · Battery</text>
+</svg>
