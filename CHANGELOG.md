@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-01
+
 ### Added
 
 - Hatch Rest 2nd gen and Rest+ 2nd gen devices, found from the Hatch account (email and password in the configuration) and followed in real time through the Hatch cloud (AWS IoT): light, brightness, color, sound, volume, battery and charging.
@@ -25,4 +27,5 @@ the notes of the version's GitHub Release.
 
 - The demonstration devices, weather provider and example scene entries of the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-hatch-rest/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-hatch-rest/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-hatch-rest/releases/tag/v1.1.0
