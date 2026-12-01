@@ -1,16 +1,18 @@
 {
   "manifest_version": 1,
   "type": "device",
-  "name": "Demo Devices Template",
+  "name": "Hatch Rest",
   "description": {
-    "en": "Starter template showing sensors, a switch, a dimmable light and a smart plug.",
-    "fr": "Template de démarrage : capteurs, interrupteur, lampe variable et prise connectée."
+    "en": "Hatch Rest night lights and white noise machines: light, color, sounds, volume, battery",
+    "fr": "Intégration Hatch Rest pour Gladys Assistant.",
+    "de": "Hatch Rest-Integration für Gladys Assistant.",
+    "es": "Integración de Hatch Rest para Gladys Assistant."
   },
   "version": "1.0.0",
-  "docker_image": "ghcr.io/gladysassistant/integration-template-js:1.0.0",
+  "docker_image": "ghcr.io/gboulvin/gladys-hatch-rest:1.0.0",
   "gladys_version": ">=5.1.0",
-  "cover_image": "https://raw.githubusercontent.com/GladysAssistant/integration-template-js/master/cover.png",
-  "categories": ["lighting", "security", "environment"],
+  "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-hatch-rest/main/cover.png",
+  "categories": ["lighting", "multimedia"],
   "transports": ["local", "cloud"],
   "config_schema": [
     {
