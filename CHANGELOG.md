@@ -12,6 +12,17 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Hatch Rest integration, created from the Gladys JavaScript template.
+- Hatch Rest 2nd gen and Rest+ 2nd gen devices, found from the Hatch account (email and password in the configuration) and followed in real time through the Hatch cloud (AWS IoT): light, brightness, color, sound, volume, battery and charging.
+- Scene triggers `battery_low` and `connection_changed`, scene actions `play_sound`, `set_light` and `turn_off`, and the `rest_status` dashboard widget.
+- Configuration action to reconnect and refresh the devices.
+- Documentation in English, French, German and Spanish, and a cover image.
+
+### Changed
+
+- Gladys SDK `@gladysassistant/integration-sdk` checked at its latest version (0.16.1).
+
+### Removed
+
+- The demonstration devices, weather provider and example scene entries of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-hatch-rest/commits/main

@@ -2,7 +2,7 @@
   "name": "gladys-hatch-rest",
   "version": "1.0.0",
   "private": true,
-  "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
+  "description": "Hatch Rest night lights and sound machines for Gladys Assistant (external integration).",
   "type": "module",
   "main": "index.js",
   "scripts": {
