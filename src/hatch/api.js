@@ -7,6 +7,9 @@
 // -----------------------------------------------------------------------------
 
 const API_URL = 'https://data.hatchbaby.com/';
+// `fetch` alone waits up to 5 minutes for a silent server: every request gives
+// up after this delay.
+export const REQUEST_TIMEOUT_MS = 15_000;
 
 // IoT products this integration drives: Rest 2nd gen and Rest+ 2nd gen.
 export const SUPPORTED_PRODUCTS = ['riot', 'riotPlus'];
@@ -21,8 +24,10 @@ async function readJson(response) {
   let body;
   try {
     body = await response.json();
-  } catch {
-    throw new Error(`Invalid response from Hatch (HTTP ${response.status})`);
+  } catch (err) {
+    // A body cut by the deadline is a timeout, not an invalid answer.
+    if (err?.name === 'TimeoutError') throw err;
+    throw new Error(`Invalid response from Hatch (HTTP ${response.status})`, { cause: err });
   }
   return body;
 }
@@ -48,7 +53,10 @@ export function createHatchApi({ fetchImpl = fetch } = {}) {
       }
     }
     return readJson(
-      await fetchImpl(url, { headers: { 'X-HatchBaby-Auth': token, 'User-Agent': 'gladys' } }),
+      await fetchImpl(url, {
+        headers: { 'X-HatchBaby-Auth': token, 'User-Agent': 'gladys' },
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      }),
     );
   };
 
@@ -56,6 +64,7 @@ export function createHatchApi({ fetchImpl = fetch } = {}) {
     async login(email, password) {
       const response = await fetchImpl(new URL('public/v1/login', API_URL), {
         method: 'POST',
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
         headers: { 'Content-Type': 'application/json', 'User-Agent': 'gladys' },
         body: JSON.stringify({ email, password }),
       });
@@ -86,6 +95,7 @@ export function createHatchApi({ fetchImpl = fetch } = {}) {
     async awsCredentials({ region, identityId, token }) {
       const response = await fetchImpl(`https://cognito-identity.${region}.amazonaws.com`, {
         method: 'POST',
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
         headers: {
           'Content-Type': 'application/x-amz-json-1.1',
           'X-Amz-Target': 'AWSCognitoIdentityService.GetCredentialsForIdentity',

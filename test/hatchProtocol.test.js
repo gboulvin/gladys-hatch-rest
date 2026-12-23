@@ -106,3 +106,43 @@ test('AWS credentials are read from the Cognito answer', async () => {
     expiresAt: 1800000000000,
   });
 });
+
+test('every Hatch request carries a deadline', async () => {
+  const signals = [];
+  const api = createHatchApi({
+    fetchImpl: async (url, init) => {
+      signals.push(init.signal);
+      return {
+        status: 200,
+        ok: true,
+        json: async () => ({
+          status: 'success',
+          token: 'abc',
+          payload: [],
+          Credentials: { AccessKeyId: 'A', SecretKey: 'S', SessionToken: 'T', Expiration: 1 },
+        }),
+      };
+    },
+  });
+  await api.login('a@b.c', 'pw');
+  await api.iotDevices('tok');
+  await api.awsCredentials({ region: 'r', identityId: 'i', token: 't' });
+  assert.equal(signals.length, 3);
+  for (const signal of signals) {
+    assert.ok(signal instanceof AbortSignal);
+  }
+});
+
+test('a body cut by the deadline is reported as a timeout', async () => {
+  const timeout = new DOMException('The operation was aborted due to timeout', 'TimeoutError');
+  const api = createHatchApi({
+    fetchImpl: async () => ({
+      status: 200,
+      ok: true,
+      json: async () => {
+        throw timeout;
+      },
+    }),
+  });
+  await assert.rejects(api.login('a@b.c', 'pw'), (err) => err === timeout);
+});
