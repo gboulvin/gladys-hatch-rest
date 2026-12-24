@@ -1,6 +1,6 @@
 {
   "name": "gladys-hatch-rest",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "Hatch Rest night lights and sound machines for Gladys Assistant (external integration).",
   "type": "module",
